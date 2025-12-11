@@ -1,0 +1,33 @@
+version: '3.1'
+
+services:
+  my_sql_container_isra20251211:
+    image: mysql:8.0 
+    container_name: my_sql_container_isra20251211
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: demopassword
+      MYSQL_DATABASE: demodb
+      MYSQL_DEFAULT_AUTHENTICATION_PLUGIN: mysql_native_password # Added for MySQL 8.0/compatibility
+    ports:
+      - "3308:3306"
+    healthcheck: 
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - ./mysql_container/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+
+  flask_app_isra20251211:
+    build: flask_application/
+    container_name: flask_app_isra20251211
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      my_sql_container_isra20251211:
+        condition: service_healthy
+    
