@@ -3,12 +3,25 @@
 2. uv init
 3. Navigate to the folder where your project is located and create a Dockerfile
 4. Populate dockerfile as portrayed in this example
-5. In the terminal go to the path where your dockerfile is located and run docker build -t "your image name" . (this will build my IMAGE) 
-6. Now, let us run the container by typing docker run --name your_container_name your_image_name
+5. In the terminal go to the path where your dockerfile is located and run: 
+```console
+docker build -t "your image name" . (this will build my IMAGE) 
+```
 
-You can run interactive containers by typing docker run -it --name your_container_name your_image_name /bin/sh
+6. Now, let us run the container by typing:
+```console
+docker run --name your_container_name your_image_name
+```
 
-To get images list is docker image ls
+You can run interactive containers by typing: 
+```console
+docker run -it --name your_container_name your_image_name /bin/sh
+```
+
+To get images list is: 
+```console
+docker image ls
+```
 To remove image is docker rmi your_image_id
 
 7. To expose a port when running a container use
@@ -33,4 +46,5 @@ When running a container including network the structure is as follows:
 
 ```console
 docker run -dp 5000:5000 --name your_container_name --network your_network_name your_image_name
+
 ```
